@@ -238,6 +238,12 @@ overflow-y: visible;
     max-height: none;
     inset: 0 auto 0 0; /* keep original positioning */
   }
+
+  /* Let the portrait use the panel's available width on desktop. */
+  .about__portrait {
+    width: 100%;
+    max-width: 100%;
+  }
 }
 
 

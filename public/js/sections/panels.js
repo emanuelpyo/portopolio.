@@ -14,15 +14,19 @@ function initPanels() {
 
   if (reduce.matches) return;
 
-  // Horizontal movement stops at 82% of Section 2 scroll progress.
-  const HORIZONTAL_STOP_PROGRESS = 0.82;
-
-  // Card 4 center target: 70% of viewport width.
-  const FINAL_CARD_CENTER_RATIO = 1.1;
+  // Mobile keeps its existing 82% stop point. Desktop finishes the
+  // horizontal track exactly when the sticky section ends, so the footer
+  // can follow in normal document flow without a pinned pause.
+  const MOBILE_HORIZONTAL_STOP_PROGRESS = 0.82;
 
   // Final card scale.
   const FINAL_SCALE = 0.66;
 
+  // Match the mobile breakpoint used by panels.css. Mobile keeps its
+  // existing travel math; only desktop is anchored to card 4's center.
+  const mobileLayout = window.matchMedia("(max-width: 640px)");
+
+  let stopProgress = MOBILE_HORIZONTAL_STOP_PROGRESS;
   let sectionTop = 0;
   let sectionHeight = 0;
   let viewport = 0;
@@ -35,8 +39,10 @@ function initPanels() {
   let velocity = 0;
 let manualOffset = 0;
 
-  // Measure the last card's original center without transforms.
-  const getBaseLastCardCenter = () => {
+  // Measure card 4's original viewport center without transforms.
+  // Vertical scrolling and sticky positioning do not affect horizontal
+  // coordinates, so this stays valid while the section is pinned.
+  const getLastCardCenterX = () => {
     const previousTrackTransform = track.style.transform;
 
     const previousSlotTransforms = Array.from(slots).map(
@@ -75,8 +81,8 @@ let manualOffset = 0;
       ? row.firstElementChild?.getBoundingClientRect().width || 0
       : 0;
 
-    // Get Card 4's original center before scaling and translation.
-    const lastCardCenter = getBaseLastCardCenter();
+    // Get Card 4's original viewport center before scaling and translation.
+    const lastCardCenter = getLastCardCenterX();
 
     // Calculate the total translation compensation
     // needed to maintain consistent gaps after scaling.
@@ -86,12 +92,21 @@ let manualOffset = 0;
       finalCompensation += (1 - FINAL_SCALE) * slots[i].offsetWidth;
     }
 
-    // Target position based on the reference screenshot.
-    const targetCenter = viewport * FINAL_CARD_CENTER_RATIO;
-
-    // Calculate horizontal travel based on total track width (fallback for mobile where slot widths may be large).
+    // Mobile keeps the previous track-width based travel.
+    // Desktop stops once card 4's final (scaled + compensated) center
+    // sits exactly on the horizontal center of the viewport.
     const trackWidth = track.scrollWidth;
-    travel = Math.max(0, trackWidth - viewport);
+    if (mobileLayout.matches) {
+      travel = Math.max(0, trackWidth - viewport);
+      stopProgress = MOBILE_HORIZONTAL_STOP_PROGRESS;
+    } else {
+      const viewportCenter = document.documentElement.clientWidth / 2;
+      travel = Math.max(
+        0,
+        lastCardCenter - finalCompensation - viewportCenter,
+      );
+      stopProgress = 1;
+    }
 
     lastScroll = window.scrollY;
     velocity = 0;
@@ -112,7 +127,7 @@ let manualOffset = 0;
     );
 
     // Horizontal animation only runs until the stop point.
-    const animationProgress = clamp(progress / HORIZONTAL_STOP_PROGRESS, 0, 1);
+    const animationProgress = clamp(progress / stopProgress, 0, 1);
 
     // Track scrolling velocity.
     const delta = scrollY - lastScroll;
@@ -201,7 +216,7 @@ if (window.innerWidth <= 600) {
       // Sync manualOffset with current scroll progress to allow bidirectional drag
       const scrollY = window.scrollY;
       const prog = Math.min(1, Math.max(0, (scrollY - sectionTop) / Math.max(1, sectionHeight - viewport)));
-      const animProg = Math.min(1, Math.max(0, prog / HORIZONTAL_STOP_PROGRESS));
+      const animProg = Math.min(1, Math.max(0, prog / stopProgress));
       const baseShift = animProg * travel;
       const minManual = -baseShift;
       const maxManual = travel - baseShift;
@@ -217,7 +232,7 @@ if (window.innerWidth <= 600) {
       // Recalculate baseShift in case vertical scroll changed during drag
       const scrollY = window.scrollY;
       const prog = Math.min(1, Math.max(0, (scrollY - sectionTop) / Math.max(1, sectionHeight - viewport)));
-      const animProg = Math.min(1, Math.max(0, prog / HORIZONTAL_STOP_PROGRESS));
+      const animProg = Math.min(1, Math.max(0, prog / stopProgress));
       const baseShift = animProg * travel;
       const minManual = -baseShift;
       const maxManual = travel - baseShift;
