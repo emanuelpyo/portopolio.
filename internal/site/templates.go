@@ -1,7 +1,6 @@
 package site
 
 import (
-	"bytes"
 	"fmt"
 	"html/template"
 	"io"
@@ -10,37 +9,37 @@ import (
 )
 
 type Templates struct {
-	base *template.Template
+	pages map[string]*template.Template
 }
 
 var pageFiles = []string{
 	"pages/home.html",
 	"pages/projects.html",
 	"pages/journey.html",
+	"pages/404.html",
 }
 
 func LoadTemplates(fsys fs.FS, root string) (*Templates, error) {
-	base, err := template.ParseFS(fsys, path.Join(root, "layouts/*.html"), path.Join(root, "partials/*.html"))
-	if err != nil {
-		return nil, fmt.Errorf("parse layouts and partials: %w", err)
-	}
+	templates := &Templates{pages: make(map[string]*template.Template, len(pageFiles))}
 	for _, p := range pageFiles {
-		if _, err := base.ParseFS(fsys, path.Join(root, p)); err != nil {
+		page, err := template.ParseFS(
+			fsys,
+			path.Join(root, "layouts/*.html"),
+			path.Join(root, "partials/*.html"),
+			path.Join(root, p),
+		)
+		if err != nil {
 			return nil, fmt.Errorf("parse %s: %w", p, err)
 		}
+		templates.pages[path.Base(p)] = page
 	}
-	return &Templates{base: base}, nil
+	return templates, nil
 }
 
 func (t *Templates) Execute(w io.Writer, name string, data any) error {
-	return t.base.ExecuteTemplate(w, name, data)
-}
-
-func (t *Templates) Render(w io.Writer, name string, data any) error {
-	var buf bytes.Buffer
-	if err := t.Execute(&buf, name, data); err != nil {
-		return err
+	page, ok := t.pages[name]
+	if !ok {
+		return fmt.Errorf("unknown page template %q", name)
 	}
-	_, err := w.Write(buf.Bytes())
-	return err
+	return page.ExecuteTemplate(w, "base.html", data)
 }

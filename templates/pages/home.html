@@ -1,4 +1,4 @@
-{{define "home.html"}}
+{{define "content"}}
 <section class="hero" aria-labelledby="hero-heading">
   <div class="hero__top">
     <p class="hero__intro">
@@ -9,6 +9,7 @@
         data-about-open
         aria-haspopup="dialog"
         aria-controls="about-panel"
+        aria-expanded="false"
       >
         [more]
       </button>
@@ -20,6 +21,16 @@
 
   <div class="hero__stage">
     <div class="lanyard-mount" data-lanyard-root></div>
+    <div class="hero__fallback" data-lanyard-fallback aria-hidden="true">
+      <img
+        class="hero__fallback-card"
+        src="/public/images/profile/Lanyard_depan.webp"
+        alt=""
+        width="800"
+        height="1132"
+        decoding="async"
+      />
+    </div>
   </div>
   <span class="hero__word" aria-hidden="true">{{.Hero.BackgroundWord}}</span>
 </section>
@@ -52,6 +63,8 @@
             class="panel__image"
             src="/public/images/background/card2.png"
             alt="Journey"
+            width="1366"
+            height="768"
             loading="lazy"
             decoding="async"
           />
@@ -69,8 +82,11 @@
               aria-label="Copy email address deryl@lawkey.id"
             >
               <span class="contact__email-track" data-contact-track>
-                <span class="contact__email-label">Email</span>
-                <span class="contact__email-label contact__email-label--copied"
+                <span class="contact__email-label">Email</span
+                >
+                <span
+                  class="contact__email-label contact__email-label--copied"
+                  data-contact-feedback
                   >Copied</span
                 >
               </span>
@@ -82,12 +98,17 @@
               data-contact-status
             ></span>
           </div>
+          <noscript>
+            <a class="contact__email-fallback" href="mailto:deryl@lawkey.id">
+              deryl@lawkey.id
+            </a>
+          </noscript>
           <a
             class="contact__corner contact__corner--bl"
             href="https://github.com/emanuelpyo"
             target="_blank"
             rel="noopener noreferrer"
-            >Github</a
+            >Github<span class="sr-only"> (opens in a new tab)</span></a
           >
           <span class="contact__corner contact__corner--br">2026</span>
         </div>
@@ -167,6 +188,8 @@
       class="about__portrait"
       src="{{.Hero.About.Portrait}}"
       alt="Portrait of Deryl Pyo"
+      width="1200"
+      height="800"
       loading="lazy"
       decoding="async"
     />

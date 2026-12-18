@@ -1,4 +1,9 @@
-const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+const MOBILE_QUERY = "(max-width: 640px)";
+const MOBILE_HORIZONTAL_STOP_PROGRESS = 0.82;
+const FINAL_SCALE = 0.66;
+const DRAG_THRESHOLD = 10;
 
 function initPanels() {
   const section = document.querySelector("[data-panels]");
@@ -11,20 +16,9 @@ function initPanels() {
   if (slots.length !== panels.length) return;
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-
   if (reduce.matches) return;
 
-  // Mobile keeps its existing 82% stop point. Desktop finishes the
-  // horizontal track exactly when the sticky section ends, so the footer
-  // can follow in normal document flow without a pinned pause.
-  const MOBILE_HORIZONTAL_STOP_PROGRESS = 0.82;
-
-  // Final card scale.
-  const FINAL_SCALE = 0.66;
-
-  // Match the mobile breakpoint used by panels.css. Mobile keeps its
-  // existing travel math; only desktop is anchored to card 4's center.
-  const mobileLayout = window.matchMedia("(max-width: 640px)");
+  const mobileLayout = window.matchMedia(MOBILE_QUERY);
 
   let stopProgress = MOBILE_HORIZONTAL_STOP_PROGRESS;
   let sectionTop = 0;
@@ -37,32 +31,25 @@ function initPanels() {
   let lastScroll = 0;
   let textX = 0;
   let velocity = 0;
-let manualOffset = 0;
+  let manualOffset = 0;
 
-  // Measure card 4's original viewport center without transforms.
-  // Vertical scrolling and sticky positioning do not affect horizontal
-  // coordinates, so this stays valid while the section is pinned.
+  // Measure card 4 without transforms so sticky/scroll state does not skew travel.
   const getLastCardCenterX = () => {
     const previousTrackTransform = track.style.transform;
-
     const previousSlotTransforms = Array.from(slots).map(
       (slot) => slot.style.transform,
     );
 
     track.style.transform = "none";
-
     slots.forEach((slot) => {
       slot.style.transform = "none";
     });
 
     const lastSlot = slots[slots.length - 1];
     const rect = lastSlot.getBoundingClientRect();
-
     const center = rect.left + rect.width / 2;
 
-    // Restore existing transforms.
     track.style.transform = previousTrackTransform;
-
     slots.forEach((slot, index) => {
       slot.style.transform = previousSlotTransforms[index];
     });
@@ -70,87 +57,42 @@ let manualOffset = 0;
     return center;
   };
 
-  const measure = () => {
-    const rect = section.getBoundingClientRect();
-
-    sectionTop = rect.top + window.scrollY;
-    sectionHeight = section.offsetHeight;
-    viewport = window.innerHeight;
-
-    wordWidth = row
-      ? row.firstElementChild?.getBoundingClientRect().width || 0
-      : 0;
-
-    // Get Card 4's original viewport center before scaling and translation.
-    const lastCardCenter = getLastCardCenterX();
-
-    // Calculate the total translation compensation
-    // needed to maintain consistent gaps after scaling.
-    let finalCompensation = 0;
-
-    for (let i = 0; i < slots.length - 1; i++) {
-      finalCompensation += (1 - FINAL_SCALE) * slots[i].offsetWidth;
-    }
-
-    // Mobile keeps the previous track-width based travel.
-    // Desktop stops once card 4's final (scaled + compensated) center
-    // sits exactly on the horizontal center of the viewport.
-    const trackWidth = track.scrollWidth;
-    if (mobileLayout.matches) {
-      travel = Math.max(0, trackWidth - viewport);
-      stopProgress = MOBILE_HORIZONTAL_STOP_PROGRESS;
-    } else {
-      const viewportCenter = document.documentElement.clientWidth / 2;
-      travel = Math.max(
-        0,
-        lastCardCenter - finalCompensation - viewportCenter,
-      );
-      stopProgress = 1;
-    }
-
-    lastScroll = window.scrollY;
-    velocity = 0;
-    manualOffset = 0;
-
-    update(true);
-  };
-
-  const update = (force) => {
-
+  const getProgressState = () => {
     const scrollY = window.scrollY;
-
-    // Overall vertical scroll progress through Section 2.
     const progress = clamp(
       (scrollY - sectionTop) / Math.max(1, sectionHeight - viewport),
       0,
       1,
     );
-
-    // Horizontal animation only runs until the stop point.
     const animationProgress = clamp(progress / stopProgress, 0, 1);
+    const baseShift = animationProgress * travel;
 
-    // Track scrolling velocity.
-    const delta = scrollY - lastScroll;
+    return {
+      scrollY,
+      animationProgress,
+      baseShift,
+      minManual: -baseShift,
+      maxManual: travel - baseShift,
+    };
+  };
 
-    lastScroll = scrollY;
+  const clampManualOffset = (value, state) =>
+    Math.max(state.minManual, Math.min(state.maxManual, value));
+
+  const update = (force) => {
+    const state = getProgressState();
+    const delta = state.scrollY - lastScroll;
+
+    lastScroll = state.scrollY;
     velocity += (delta - velocity) * 0.12;
 
-    // Scaling stops at the same time as horizontal movement.
-    const scale = 1 - animationProgress * (1 - FINAL_SCALE);
+    const scale = 1 - state.animationProgress * (1 - FINAL_SCALE);
+    manualOffset = clampManualOffset(manualOffset, state);
 
-
-    // Compute base shift from vertical scroll
-    const baseShift = animationProgress * travel;
-    const minManual = -baseShift;
-    const maxManual = travel - baseShift;
-    manualOffset = Math.max(minManual, Math.min(maxManual, manualOffset));
-    const shift = Math.max(0, Math.min(travel, baseShift + manualOffset));
-
+    const shift = clamp(state.baseShift + manualOffset, 0, travel);
     track.style.transform = `translate3d(${-shift}px, 0, 0)`;
 
-    // Maintain consistent visual gaps between scaled cards.
     let compensation = 0;
-
     slots.forEach((slot, index) => {
       slot.style.transform = `translate3d(${-compensation}px, 0, 0) scale(${scale})`;
 
@@ -159,13 +101,11 @@ let manualOffset = 0;
       }
     });
 
-    // Preserve the existing Projects marquee animation.
     if (row && !force && Math.abs(velocity) > 0.01) {
       textX -= velocity * 0.9;
 
       if (wordWidth > 0) {
         const span = wordWidth * 2;
-
         textX = (((textX % span) + span) % span) - span;
       }
 
@@ -175,7 +115,6 @@ let manualOffset = 0;
 
   const tick = () => {
     raf = 0;
-
     update(false);
 
     if (Math.abs(velocity) > 0.05) {
@@ -185,8 +124,113 @@ let manualOffset = 0;
 
   const onScroll = () => {
     if (raf) return;
-
     raf = requestAnimationFrame(tick);
+  };
+
+  let drag = null;
+  let suppressClick = false;
+
+  const endDrag = (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+
+    if (drag.moved) {
+      suppressClick = true;
+      window.setTimeout(() => {
+        suppressClick = false;
+      }, 0);
+      if (track.hasPointerCapture?.(event.pointerId)) {
+        track.releasePointerCapture(event.pointerId);
+      }
+    }
+    drag = null;
+  };
+
+  const onPointerDown = (event) => {
+    if (!mobileLayout.matches || event.pointerType === "mouse" || !event.isPrimary) {
+      return;
+    }
+
+    const state = getProgressState();
+    manualOffset = clampManualOffset(manualOffset, state);
+    drag = {
+      id: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      startOffset: manualOffset,
+      moved: false,
+    };
+  };
+
+  const onPointerMove = (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    if (!mobileLayout.matches) {
+      drag = null;
+      return;
+    }
+
+    const dx = event.clientX - drag.startX;
+    const dy = event.clientY - drag.startY;
+    if (!drag.moved) {
+      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) >= DRAG_THRESHOLD) {
+        drag = null;
+        return;
+      }
+      if (Math.abs(dx) < DRAG_THRESHOLD) return;
+      drag.moved = true;
+      track.setPointerCapture?.(event.pointerId);
+    }
+
+    event.preventDefault();
+    const state = getProgressState();
+    manualOffset = clampManualOffset(drag.startOffset - dx, state);
+    update(true);
+  };
+
+  const onClick = (event) => {
+    if (!suppressClick) return;
+    suppressClick = false;
+    event.preventDefault();
+    event.stopPropagation();
+  };
+
+  track.addEventListener("pointerdown", onPointerDown);
+  track.addEventListener("pointermove", onPointerMove);
+  track.addEventListener("pointerup", endDrag);
+  track.addEventListener("pointercancel", endDrag);
+  track.addEventListener("lostpointercapture", endDrag);
+  track.addEventListener("click", onClick, true);
+
+  const measure = () => {
+    const rect = section.getBoundingClientRect();
+
+    sectionTop = rect.top + window.scrollY;
+    sectionHeight = section.offsetHeight;
+    viewport = window.innerHeight;
+    wordWidth = row
+      ? row.firstElementChild?.getBoundingClientRect().width || 0
+      : 0;
+
+    const lastCardCenter = getLastCardCenterX();
+    let finalCompensation = 0;
+
+    for (let i = 0; i < slots.length - 1; i++) {
+      finalCompensation += (1 - FINAL_SCALE) * slots[i].offsetWidth;
+    }
+
+    if (mobileLayout.matches) {
+      travel = Math.max(0, track.scrollWidth - viewport);
+      stopProgress = MOBILE_HORIZONTAL_STOP_PROGRESS;
+    } else {
+      const viewportCenter = document.documentElement.clientWidth / 2;
+      travel = Math.max(0, lastCardCenter - finalCompensation - viewportCenter);
+      stopProgress = 1;
+    }
+
+    lastScroll = window.scrollY;
+    velocity = 0;
+    manualOffset = 0;
+    drag = null;
+    update(true);
   };
 
   const onResize = () => {
@@ -194,57 +238,12 @@ let manualOffset = 0;
       cancelAnimationFrame(raf);
       raf = 0;
     }
-
-measure();
-    manualOffset = 0;
+    measure();
   };
 
-  window.addEventListener("scroll", onScroll, {
-    passive: true,
-  });
-
+  window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onResize);
-
   reduce.addEventListener("change", onResize);
-if (window.innerWidth <= 600) {
-  let touchStartX = 0;
-  let startOffset = 0;
-  const touchThreshold = 10;
-    const onTouchStart = (e) => {
-      const t = e.touches[0];
-      touchStartX = t.clientX;
-      // Sync manualOffset with current scroll progress to allow bidirectional drag
-      const scrollY = window.scrollY;
-      const prog = Math.min(1, Math.max(0, (scrollY - sectionTop) / Math.max(1, sectionHeight - viewport)));
-      const animProg = Math.min(1, Math.max(0, prog / stopProgress));
-      const baseShift = animProg * travel;
-      const minManual = -baseShift;
-      const maxManual = travel - baseShift;
-      manualOffset = Math.max(minManual, Math.min(maxManual, manualOffset));
-      startOffset = manualOffset;
-    };
-    const onTouchMove = (e) => {
-      const t = e.touches[0];
-      const dx = t.clientX - touchStartX;
-      // Horizontal drag only (ignore vertical)
-      if (Math.abs(dx) < touchThreshold) return;
-      e.preventDefault();
-      // Recalculate baseShift in case vertical scroll changed during drag
-      const scrollY = window.scrollY;
-      const prog = Math.min(1, Math.max(0, (scrollY - sectionTop) / Math.max(1, sectionHeight - viewport)));
-      const animProg = Math.min(1, Math.max(0, prog / stopProgress));
-      const baseShift = animProg * travel;
-      const minManual = -baseShift;
-      const maxManual = travel - baseShift;
-      manualOffset = startOffset - dx;
-      manualOffset = Math.max(minManual, Math.min(maxManual, manualOffset));
-      update(true);
-    };
-  const onTouchEnd = () => {};
-  track.addEventListener('touchstart', onTouchStart, {passive:true});
-  track.addEventListener('touchmove', onTouchMove, {passive:false});
-  track.addEventListener('touchend', onTouchEnd);
-}
 
   if ("ResizeObserver" in window) {
     const observer = new ResizeObserver(onResize);

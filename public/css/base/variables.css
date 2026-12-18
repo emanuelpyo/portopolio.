@@ -5,6 +5,18 @@
   --color-hairline: rgba(17, 17, 17, 0.12);
   --color-accent: #2f5fa8;
   --color-badge: #ffffff;
+  --color-surface: #f4f5f7;
+  --color-card: #ffffff;
+  --color-card-muted: #e9ebef;
+  --color-panel-ink: #111111;
+  --color-accent-panel: #ffff05;
+  --color-accent-panel-ink: #000000;
+  --color-overlay: rgba(17, 17, 17, 0.28);
+  --color-linkedin: #0a66c2;
+  --color-linkedin-hover: #0857a6;
+  --color-email: #c2410c;
+  --color-email-hover: #a5360a;
+  --color-ink-strong: #000000;
 
   --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   --font-sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;

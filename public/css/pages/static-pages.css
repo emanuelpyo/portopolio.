@@ -1,0 +1,70 @@
+/* Shared structure for Projects, Journey, and 404 pages. */
+
+.projects-page,
+.journey-page,
+.error-page {
+  min-height: 100dvh;
+  padding: clamp(1.5rem, 4vh, 3rem) clamp(1.25rem, 4vw, 4rem) clamp(4rem, 10vh, 8rem);
+  background: var(--color-bg);
+}
+
+.projects-page__nav,
+.journey-page__nav,
+.error-page__nav {
+  margin-bottom: clamp(4rem, 16vh, 10rem);
+}
+
+.projects-page__back,
+.journey-page__back,
+.error-page__back {
+  font-size: var(--step-0);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.projects-page__back:hover,
+.journey-page__back:hover,
+.error-page__back:hover {
+  color: var(--color-accent);
+}
+
+.projects-page__back:focus-visible,
+.journey-page__back:focus-visible,
+.error-page__back:focus-visible {
+  outline: 2px solid var(--color-fg);
+  outline-offset: 3px;
+}
+
+.projects-page__header,
+.journey-page__header,
+.error-page__header {
+  max-width: 60rem;
+}
+
+.projects-page__title,
+.journey-page__title,
+.error-page__title {
+  font-size: var(--step-3);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.projects-page__title,
+.error-page__title {
+  margin-bottom: var(--space-3);
+}
+
+.projects-page__intro,
+.error-page__intro {
+  max-width: 40ch;
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+.error-page__code {
+  font-size: var(--step-0);
+  color: var(--color-muted);
+  margin-bottom: var(--space-1);
+}

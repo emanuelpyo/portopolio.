@@ -6,7 +6,7 @@
 go run ./cmd/server
 ```
 
-The server reloads templates and static files from disk on each request cycle, but restart it after Go code changes.
+Templates are parsed once at startup, not reloaded per request. Restart the server after changing Go code or templates. Static files under `public/` are read from disk per request, so browser edits appear on refresh.
 
 ## Stop the server
 
@@ -24,6 +24,8 @@ gofmt -w cmd internal tests
 go test ./...
 ```
 
+The test suite covers template rendering, SEO metadata, routing, custom 404, static file serving and hardening (directory listing, dotfiles, `public/reference/`), HTTP methods, security headers, base URL validation, `PROJECT_ROOT` resolution, optimized image assets, and conditional lanyard loading.
+
 ## Vet and build
 
 ```bash
@@ -35,8 +37,10 @@ go build ./...
 
 ```bash
 go build -o bin/portoku ./cmd/server
-PROJECT_ROOT=. ./bin/portoku
+./bin/portoku
 ```
+
+`PROJECT_ROOT` is auto-detected from the repository root or current working directory. Set `PROJECT_ROOT=/path/to/portoku` if the binary runs outside the repository.
 
 ## Add a template page
 
@@ -48,11 +52,27 @@ PROJECT_ROOT=. ./bin/portoku
 
 Create the file under the matching subfolder of `public/css/` and import it from `public/css/main.css` with `@import url("...");`.
 
-- `base/` for reset, variables, typography
+- `base/` for reset, variables, typography, accessibility helpers
 - `components/` for reusable UI parts
 - `sections/` for page sections
-- `utilities/` for layout and helper rules
+- `pages/` for shared static page styles (`static-pages.css`)
+
+Validate the CSS bundle without writing an output file:
+
+```bash
+node -e "const esbuild=require('esbuild'); const r=esbuild.buildSync({entryPoints:['public/css/main.css'],bundle:true,write:false,loader:{'.css':'css'},logLevel:'warning'}); console.log(r.warnings.length)"
+```
 
 ## Add a JavaScript module
 
-Create the file under `public/js/components/` or `public/js/sections/` and import it from `public/js/main.js` using a relative ES module path.
+Create the file under `public/js/components/` or `public/js/sections/` and import it from `public/js/main.js` using a relative ES module path. Keep heavy optional bundles out of the global entry; `public/js/sections/hero.js` dynamically imports `public/js/vendor/lanyard.js` only when `[data-lanyard-root]` exists.
+
+## Rebuild lanyard bundle
+
+`src/lanyard/entry.jsx` is the React + Three.js source for the lanyard badge. Rebuild only when changing that source:
+
+```bash
+npm run build:lanyard
+```
+
+Output overwrites `public/js/vendor/lanyard.js` and `public/js/vendor/lanyard.css`.

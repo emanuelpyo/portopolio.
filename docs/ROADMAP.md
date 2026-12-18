@@ -15,4 +15,8 @@ Staged development plan. Each stage is decided in detail before it is built. Thi
 11. Responsive refinement
 12. Performance, accessibility, and final optimization
 
-Stage 1 is complete with the current scaffold.
+## Status
+
+- Foundation, hero, About drawer, footer/contact, scroll panels, Projects page shell, Journey page shell, custom 404, SEO metadata, and responsive layouts exist.
+- Remaining content stages (skills, full experience, project entries, education) are still pending content; Projects and Journey currently contain placeholders.
+- Optimization pass completed for primary images (WebP/JPEG), conditional lanyard loading, static serving hardening, security headers, CSS tokens consolidation, and automated tests.

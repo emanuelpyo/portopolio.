@@ -47,84 +47,106 @@
   text-wrap: pretty;
 }
 
-/* Inline contact pills */
+/* Inline torn-paper contact badges */
 
 .site-footer__link {
-  --pill-bg: var(--color-fg);
-  --pill-hover: #000000;
-  --pill-ring: var(--color-fg);
+  --paper-color: var(--color-fg);
+  --paper-hover: var(--color-ink-strong);
+  --paper-back: color-mix(in srgb, var(--paper-color) 74%, #000);
+  --paper-tilt: -0.55deg;
+  --paper-edge: polygon(
+    1.6% 11%, 4.8% 3%, 9% 7%, 14.5% 1.5%, 20% 6%, 26% 2.5%, 32% 8%,
+    38.5% 0.8%, 45% 5.5%, 51.5% 2%, 58% 7.5%, 64.5% 1%, 71% 6.5%,
+    77.5% 2.8%, 84% 8%, 90% 1.8%, 95.5% 6%, 98.8% 15%, 96.5% 25%,
+    99.4% 36%, 96.8% 47%, 99.2% 59%, 96.2% 70%, 99% 82%, 96% 91%,
+    93% 97%, 87% 94%, 80.5% 99.2%, 74% 94%, 67% 98.8%, 60.5% 93%,
+    54% 99.5%, 47.5% 94.5%, 40.5% 98%, 34% 93%, 27% 99%, 20.5% 94%,
+    14% 98.5%, 8% 94%, 3.5% 98%, 1.2% 88%, 3.6% 77%, 0.6% 66%,
+    3.4% 55%, 0.8% 44%, 3.2% 33%, 1% 22%
+  );
 
   position: relative;
   display: inline-block;
-  padding: 0.1em 0.5em;
-  border-radius: 999px;
-  background: var(--pill-bg);
-  color: #ffffff;
+  padding: 0.24em 0.58em 0.26em;
+  color: var(--color-bg);
   font-family: var(--font-sans);
   font-size: 0.94em;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
   isolation: isolate;
+  transform: rotate(var(--paper-tilt));
+  transform-origin: center 60%;
+  filter:
+    drop-shadow(0 1px 1px rgba(17, 17, 17, 0.24))
+    drop-shadow(0 2px 3px rgba(17, 17, 17, 0.12));
   transition:
-    background-color 260ms ease,
     transform 260ms cubic-bezier(0.22, 0.8, 0.24, 1),
-    box-shadow 260ms ease;
+    filter 260ms ease;
+}
+
+.site-footer__link::before,
+.site-footer__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: var(--paper-edge);
 }
 
 .site-footer__link::before {
-  content: "";
-  position: absolute;
-  inset: -0.3rem;
-  z-index: -1;
-  border: 1.5px solid var(--pill-ring);
-  border-radius: inherit;
-  opacity: 0;
-  transform: scale(0.94);
-  pointer-events: none;
-  transition:
-    opacity 260ms ease,
-    transform 260ms cubic-bezier(0.22, 0.8, 0.24, 1);
+  background: var(--paper-back);
+  transform: translate(0.09em, 0.12em) rotate(0.9deg) scale(1.015, 1.04);
+}
+
+.site-footer__link::after {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.13),
+      rgba(255, 255, 255, 0) 48%,
+      rgba(0, 0, 0, 0.08)
+    ),
+    repeating-linear-gradient(
+      94deg,
+      rgba(255, 255, 255, 0.055) 0 1px,
+      transparent 1px 5px
+    ),
+    var(--paper-color);
+  transform: rotate(-0.25deg);
 }
 
 .site-footer__link:hover {
-  background: var(--pill-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 12px 24px -18px var(--pill-ring);
-}
-
-.site-footer__link:hover::before {
-  opacity: 0.4;
-  transform: scale(1);
+  --paper-color: var(--paper-hover);
+  transform: translateY(-1px) rotate(var(--paper-tilt));
+  filter:
+    drop-shadow(0 1px 1px rgba(17, 17, 17, 0.26))
+    drop-shadow(0 4px 5px rgba(17, 17, 17, 0.16));
 }
 
 .site-footer__link:active {
-  transform: translateY(0) scale(0.99);
+  transform: translateY(0) rotate(var(--paper-tilt)) scale(0.985);
 }
 
 .site-footer__link:focus-visible {
   outline: 2px solid var(--color-fg);
-  outline-offset: 3px;
-}
-
-.site-footer__link:focus-visible::before {
-  opacity: 0.4;
-  transform: scale(1);
+  outline-offset: 4px;
 }
 
 .site-footer__link--linkedin {
-  --pill-bg: #0a66c2;
-  --pill-hover: #0857a6;
-  --pill-ring: #0a66c2;
+  --paper-color: var(--color-linkedin);
+  --paper-hover: var(--color-linkedin-hover);
+  --paper-tilt: -0.55deg;
 }
 
 .site-footer__link--email {
-  --pill-bg: #c2410c;
-  --pill-hover: #a5360a;
-  --pill-ring: #c2410c;
+  --paper-color: var(--color-email);
+  --paper-hover: var(--color-email-hover);
+  --paper-tilt: 0.45deg;
 }
 
 @media (min-width: 901px) {
@@ -161,14 +183,19 @@
   }
 }
 
+@media (max-width: 640px) {
+  .site-footer {
+    padding-block: clamp(2rem, 5vh, 2.5rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .site-footer__link,
-  .site-footer__link::before {
+  .site-footer__link {
     transition: none;
   }
 
   .site-footer__link:hover,
   .site-footer__link:active {
-    transform: none;
+    transform: rotate(var(--paper-tilt));
   }
 }

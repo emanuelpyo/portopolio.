@@ -9,6 +9,7 @@ Rules for every coding session in this repository.
 - `html/template` for server-rendered pages, never `text/template`.
 - Native HTML, CSS, and JavaScript (ES modules where useful).
 - No React, Next.js, Vue, Laravel, Tailwind, or other frontend framework.
+- Existing exception: `src/lanyard/` uses React + Three.js and is bundled by esbuild into `public/js/vendor/lanyard.js`. Do not add new React code or new frontend dependencies; keep the vendored bundle as-is unless rebuilding the lanyard source.
 - Backend and frontend responsibilities stay separated.
 
 ## Incremental development

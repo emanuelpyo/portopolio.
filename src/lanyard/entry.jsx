@@ -6,8 +6,8 @@ function mount(el) {
 
   root.render(
     <Lanyard
-      frontImage="/public/images/profile/Lanyard_depan.png"
-      backImage="/public/images/profile/Lanyard_belakang.png"
+      frontImage="/public/images/profile/Lanyard_depan.webp"
+      backImage="/public/images/profile/Lanyard_belakang.webp"
       cardColor="#ffffff"
       orientation="portrait"
       finish="glossy"

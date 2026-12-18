@@ -2,7 +2,7 @@
 
 .panels {
   position: relative;
-  background: #f4f5f7;
+  background: var(--color-surface);
   border-top: 1px solid var(--color-hairline);
   height: 260vh;
 }
@@ -22,6 +22,7 @@
   gap: clamp(1.5rem, 4vw, 4rem);
   width: max-content;
   padding-inline: clamp(1.5rem, 6vw, 6rem);
+  touch-action: pan-y;
   will-change: transform;
 }
 
@@ -49,8 +50,8 @@
   min-height: 0;
   padding: 0;
   overflow: hidden;
-  background: #ffffff;
-  color: var(--color-fg);
+  background: var(--color-card);
+  color: var(--color-panel-ink);
   text-decoration: none;
   outline: none;
   box-shadow: 0 1px 2px rgba(17, 17, 17, 0.04);
@@ -81,7 +82,7 @@
 .panel--image {
   position: relative;
   display: block;
-  background: #e9ebef;
+  background: var(--color-card-muted);
 }
 
 .panel__image {
@@ -116,7 +117,7 @@
   font-weight: 700;
   letter-spacing: -0.065em;
   line-height: 0.82;
-  color: #111111;
+  color: var(--color-panel-ink);
 }
 
 /* Contact card */
@@ -124,8 +125,8 @@
 .panel--contact {
   position: relative;
   display: block;
-  background: #ffffff;
-  color: #111111;
+  background: var(--color-card);
+  color: var(--color-panel-ink);
   font-family: var(--font-sans);
 
   --contact-padding: clamp(1.25rem, 3.5vw, 3rem);
@@ -222,11 +223,30 @@ a.contact__corner:focus-visible {
   display: block;
   height: 1em;
   line-height: 1;
+  white-space: nowrap;
   transition: transform 420ms cubic-bezier(0.22, 0.9, 0.3, 1);
 }
 
 .contact__email-track.is-copied .contact__email-label {
   transform: translateY(-100%);
+}
+
+.contact__email-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  font-size: var(--contact-font-size);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.contact__email-fallback:focus-visible {
+  outline: 2px solid var(--color-fg);
+  outline-offset: 2px;
 }
 
 /* MAKE cover */
@@ -241,8 +261,8 @@ a.contact__corner:focus-visible {
   height: 100%;
   padding: clamp(1.5rem, 3.5vw, 2.75rem)
     clamp(2rem, 4vw, 3.5rem);
-  background: #ffff05;
-  color: #000000;
+  background: var(--color-accent-panel);
+  color: var(--color-accent-panel-ink);
   font-family: var(--font-sans);
 }
 
@@ -290,7 +310,7 @@ a.contact__corner:focus-visible {
 
 @media (max-width: 640px) {
   .panels {
-    height: 200vh;
+    height: 170vh;
   }
 
   .panels__track {
@@ -332,6 +352,39 @@ a.contact__corner:focus-visible {
   }
 }
 
+/* No JavaScript: stack every panel in normal document flow. */
+
+.no-js .panels {
+  height: auto;
+}
+
+.no-js .panels__sticky {
+  position: static;
+  height: auto;
+  padding-block: clamp(3rem, 8vh, 6rem);
+  overflow: visible;
+}
+
+.no-js .panels__track {
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: clamp(2rem, 5vh, 3rem);
+  padding-inline: clamp(1.5rem, 6vw, 6rem);
+  transform: none !important;
+}
+
+.no-js .panel-slot {
+  width: min(100%, 68rem);
+  height: auto;
+  aspect-ratio: 1.6 / 1;
+  transform: none !important;
+}
+
+.no-js .panel__row {
+  transform: none !important;
+}
+
 /* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
@@ -363,12 +416,5 @@ a.contact__corner:focus-visible {
 
   .contact__email-label {
     transition: none;
-  }
-}
-
-/* Mobile adjustments – keep JS-driven animation */
-@media (max-width: 600px) {
-  .panel-slot {
-    width: 80vw;
   }
 }

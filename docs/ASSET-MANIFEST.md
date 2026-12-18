@@ -2,13 +2,27 @@
 
 Central inventory of required and available assets. Update this table as each section is implemented.
 
-Status values: `Not provided`, `Pending`, `Available`.
+Status values: `Not provided`, `Pending`, `Available`, `Available (optimized)`.
+
+## Existing assets
+
+| Asset | Used by | Directory | Size / dimensions | Notes |
+|---|---|---|---|---|
+| `Lanyard_depan.webp` | Hero fallback, Lanyard front | `public/images/profile/` | ~282 KB, 800x1132 | optimized from `Lanyard_depan.png` (7.7 MB, 1414x2000); original kept |
+| `Lanyard_belakang.webp` | Lanyard back | `public/images/profile/` | ~241 KB, 800x1132 | optimized from `Lanyard_belakang.png` (6.8 MB, 1414x2000); original kept |
+| `About.webp` | About portrait | `public/images/profile/` | ~68 KB, 1200x800 | optimized from `About.png` (13 MB, 4160x2772); original kept |
+| `About2.jpg` | Open Graph / Twitter image | `public/images/profile/` | ~261 KB, 1280x720 | JPEG derived from `About2.png` (1.8 MB); original kept |
+| `card2.png` | Journey panel image | `public/images/background/` | ~30 KB, 1366x768 | existing, has width/height attributes |
+| `favicon.svg` | Site favicon | `public/images/icons/` | ~303 B | existing |
+| `footer_ikon.png` | Footer reference icon | `public/images/icons/` | ~285 KB, 672x920 | existing |
+| `About1.png` | Unused profile image | `public/images/profile/` | ~936 KB, 1179x663 | existing, kept |
+| `profile-portrait-placeholder.svg` | Fallback placeholder | `public/images/profile/` | ~308 B | existing |
+| `public/reference/**` | Design references | `public/reference/` | — | tracked reference files; blocked from HTTP serving, kept on disk |
+
+## Required assets not yet provided
 
 | Asset ID | Section | Asset Description | Expected Filename | Directory | Status | Notes |
 |---|---|---|---|---|---|---|
-| profile-portrait | Hero | Profile portrait on lanyard badge | profile-portrait-01.webp | public/images/profile/ | Not provided | 4:5 ratio, shown in `.lanyard__photo`; missing file falls back to name text |
-| hero-visual | Hero | Hero section visual | hero-visual-01.webp | public/images/background/ | Not provided | final composition TBD |
-| hero-background | Hero | Hero background image or texture | hero-bg.webp | public/images/background/ | Not provided | optional |
 | project-thumb-01 | Projects | Project thumbnail, first project | project-01-thumb.webp | public/images/projects/ | Not provided | 16:10 ratio |
 | project-thumb-02 | Projects | Project thumbnail, second project | project-02-thumb.webp | public/images/projects/ | Not provided | 16:10 ratio |
 | project-detail-01 | Projects | Project detail screenshot | project-01-detail-01.webp | public/images/projects/ | Not provided | add per project |
@@ -22,4 +36,9 @@ Status values: `Not provided`, `Pending`, `Available`.
 | custom-font-body | Global | Self-hosted body font | font-body.woff2 | public/fonts/ | Not provided | face TBD |
 | custom-font-display | Global | Self-hosted display font | font-display.woff2 | public/fonts/ | Not provided | face TBD |
 
-No asset in this table exists yet. Do not treat any entry as available until its status is updated.
+## Build output
+
+| Asset | Source | Notes |
+|---|---|---|
+| `public/js/vendor/lanyard.js` | `src/lanyard/entry.jsx` | ~825 KB, built with `npm run build:lanyard`; dynamically imported only when `[data-lanyard-root]` exists |
+| `public/js/vendor/lanyard.css` | `src/lanyard/` | ~121 B |

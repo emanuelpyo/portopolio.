@@ -3,6 +3,7 @@ const EMAIL = "deryl@lawkey.id";
 function initContact() {
   const button = document.querySelector("[data-contact-copy]");
   const track = document.querySelector("[data-contact-track]");
+  const feedback = document.querySelector("[data-contact-feedback]");
   const status = document.querySelector("[data-contact-status]");
   if (!button || !track) return;
 
@@ -16,19 +17,24 @@ function initContact() {
     timer = 0;
   };
 
+  const showFeedback = (message) => {
+    if (feedback) feedback.textContent = message;
+    track.classList.add("is-copied");
+    timer = window.setTimeout(reset, reduce.matches ? 1600 : 1900);
+  };
+
   button.addEventListener("click", async () => {
     if (busy) return;
     busy = true;
     try {
       await navigator.clipboard.writeText(EMAIL);
     } catch {
-      busy = false;
+      showFeedback("Copy failed");
       if (status) status.textContent = "Copy failed";
       return;
     }
-    track.classList.add("is-copied");
+    showFeedback("Copied");
     if (status) status.textContent = "Email copied";
-    timer = window.setTimeout(reset, reduce.matches ? 1200 : 1700);
   });
 }
 
