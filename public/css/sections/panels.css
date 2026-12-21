@@ -350,6 +350,14 @@ a.contact__corner:focus-visible {
     letter-spacing: -0.025em;
     line-height: 1.1;
   }
+
+  .panel--image {
+    background: #0000ff;
+  }
+
+  .panel__image {
+    object-fit: contain;
+  }
 }
 
 /* No JavaScript: stack every panel in normal document flow. */

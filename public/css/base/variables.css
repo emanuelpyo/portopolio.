@@ -17,9 +17,12 @@
   --color-email: #c2410c;
   --color-email-hover: #a5360a;
   --color-ink-strong: #000000;
+  --color-blue: #0000ff;
+  --color-yellow: #ffff05;
 
   --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   --font-sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   --step-0: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
   --step-1: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);

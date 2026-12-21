@@ -19,9 +19,9 @@ function mount(el) {
       strapWidth={0.52}
       metal="silver"
       gravity={1}
-      damping={0.5}
-      elasticity={0.5}
-      breeze={0.5}
+      damping={0.8}
+      elasticity={0.2}
+      breeze={0.15}
       interactive
       intro
     />,
