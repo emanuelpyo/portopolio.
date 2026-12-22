@@ -90,7 +90,7 @@ func (h *Handler) Home(w http.ResponseWriter, r *http.Request) {
 
 func (h *Handler) Projects(w http.ResponseWriter, r *http.Request) {
 	data := PageData{
-		Title:       "Projects — Deryl Pyo",
+		Title:       "Deryl Pyo",
 		Description: "Selected web development and software projects by Deryl Pyo.",
 		AppName:     h.appName,
 		Environment: h.env,

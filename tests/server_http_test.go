@@ -81,6 +81,8 @@ func TestStaticFileServing(t *testing.T) {
 		"/public/css/base/variables.css",
 		"/public/js/main.js",
 		"/public/js/vendor/lanyard.js",
+		"/public/images/icons/favicon.ico",
+		"/public/images/icons/favicon-32x32.png",
 		"/public/images/icons/favicon.svg",
 		"/public/images/profile/About.webp",
 		"/public/images/profile/About2.jpg",

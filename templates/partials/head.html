@@ -3,7 +3,10 @@
   <title>{{.Title}}</title>
   <meta name="description" content="{{.Description}}">
   {{if .CanonicalURL}}<link rel="canonical" href="{{.CanonicalURL}}">{{end}}
-  <link rel="icon" type="image/svg+xml" href="/public/images/icons/favicon.svg">
+  <link rel="icon" href="/public/images/icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/public/images/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/public/images/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/public/images/icons/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{.AppName}}">
   <meta property="og:title" content="{{.Title}}">

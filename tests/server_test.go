@@ -71,7 +71,7 @@ func TestHomeRenders(t *testing.T) {
 		`<link rel="canonical" href="http://example.com/">`,
 		`<meta property="og:image" content="http://example.com/public/images/profile/About2.jpg">`,
 		`<meta name="twitter:card" content="summary_large_image">`,
-		`<link rel="icon" type="image/svg+xml" href="/public/images/icons/favicon.svg">`,
+		`<link rel="icon" href="/public/images/icons/favicon.ico" sizes="any">`,
 		"/public/css/main.css",
 		`class="site-footer"`,
 	} {
@@ -91,7 +91,7 @@ func TestProjectsRendersCompleteDocument(t *testing.T) {
 	body := rec.Body.String()
 	requireCompleteDocument(t, body)
 	for _, marker := range []string{
-		"<title>Projects — Deryl Pyo</title>",
+		"<title>Deryl Pyo</title>",
 		`<link rel="canonical" href="http://example.com/projects">`,
 		`class="projects-page"`,
 		"/public/css/main.css",
@@ -155,6 +155,9 @@ func TestMetadataAssetsExist(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, asset := range []string{
+		"public/images/icons/favicon.ico",
+		"public/images/icons/favicon-32x32.png",
+		"public/images/icons/apple-touch-icon.png",
 		"public/images/icons/favicon.svg",
 		"public/images/profile/About.webp",
 		"public/images/profile/About2.jpg",
