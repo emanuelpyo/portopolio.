@@ -90,7 +90,7 @@ func (h *Handler) Home(w http.ResponseWriter, r *http.Request) {
 
 func (h *Handler) Projects(w http.ResponseWriter, r *http.Request) {
 	data := PageData{
-		Title:       "Project - Deryl Pyo",
+		Title:       "Project — Deryl Pyo",
 		Description: "Selected web development and software projects by Deryl Pyo.",
 		AppName:     h.appName,
 		Environment: h.env,
@@ -100,7 +100,7 @@ func (h *Handler) Projects(w http.ResponseWriter, r *http.Request) {
 
 func (h *Handler) Journey(w http.ResponseWriter, r *http.Request) {
 	data := PageData{
-		Title:       "Journey - Deryl Pyo",
+		Title:       "Journey — Deryl Pyo",
 		Description: "The professional and learning journey of Deryl Pyo in web development and IT infrastructure.",
 		AppName:     h.appName,
 		Environment: h.env,
@@ -110,7 +110,7 @@ func (h *Handler) Journey(w http.ResponseWriter, r *http.Request) {
 
 func (h *Handler) notFound(w http.ResponseWriter, r *http.Request) {
 	data := PageData{
-		Title:       "Page not found - Deryl Pyo",
+		Title:       "Page not found — Deryl Pyo",
 		Description: "The page you are looking for does not exist or has moved.",
 		AppName:     h.appName,
 		Environment: h.env,
