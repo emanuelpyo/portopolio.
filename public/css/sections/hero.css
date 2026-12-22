@@ -62,34 +62,19 @@
 
 .hero__heading {
   position: absolute;
-  left: -2.3vw;
-  bottom: 3vw;
-  z-index: 1;
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: 25vw;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
-}
-
-.hero__word {
-  position: absolute;
   left: 50%;
   bottom: 0.5em;
   transform: translateX(-50%);
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-serif);
   font-size: clamp(3rem, 11vw, 7.5rem);
+  font-weight: 400;
   line-height: 0.86;
   letter-spacing: -0.01em;
   white-space: nowrap;
-  color: var(--color-fg);
-  z-index: 0;
   pointer-events: none;
   user-select: none;
-  display: none;
 }
 
 .hero__stage {
@@ -261,6 +246,14 @@
 @media (max-width: 1024px) {
   .hero__intro { max-width: 28ch; }
   .hero__descriptor { max-width: 26ch; }
+}
+
+@media (max-width: 1600px) {
+  .hero__heading { font-size: clamp(3rem, 7.6vw, 7.5rem); }
+}
+
+@media (min-width: 701px) and (max-width: 900px) {
+  .hero__heading { font-size: clamp(1.35rem, 6.4vw, 3.1rem); }
 }
 
 @media (min-width: 1025px) {

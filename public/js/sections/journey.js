@@ -2,7 +2,9 @@ const page = document.querySelector(".journey-page, .projects-page");
 const items = page ? [...page.querySelectorAll("[data-reveal]")] : [];
 
 if (items.length && "IntersectionObserver" in window) {
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
 
   if (reduceMotion) {
     items.forEach((item) => item.classList.add("is-visible"));
@@ -15,7 +17,7 @@ if (items.length && "IntersectionObserver" in window) {
           observer.unobserve(entry.target);
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
     );
     items.forEach((item) => observer.observe(item));
   }
@@ -36,11 +38,14 @@ if (railLinks.length && "IntersectionObserver" in window) {
         if (!entry.isIntersecting) continue;
         const hash = `#${entry.target.id}`;
         railLinks.forEach((link) => {
-          link.classList.toggle("is-active", link.getAttribute("href") === hash);
+          link.classList.toggle(
+            "is-active",
+            link.getAttribute("href") === hash,
+          );
         });
       }
     },
-    { rootMargin: "-40% 0px -50% 0px" }
+    { rootMargin: "-40% 0px -50% 0px" },
   );
 
   sections.forEach((section) => railObserver.observe(section));
