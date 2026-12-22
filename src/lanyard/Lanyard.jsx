@@ -830,6 +830,7 @@ const Lanyard = ({
   size = 0.6,
   anchor = "center",
   strapLength = 0.5,
+  offsetY = 0,
   strapImage,
   strapColor = "#111111",
   strapWidth = 0.65,
@@ -858,6 +859,7 @@ const Lanyard = ({
     size,
     anchor,
     strapLength,
+    offsetY,
     strapImage,
     strapColor,
     strapWidth,
@@ -1086,10 +1088,12 @@ const Lanyard = ({
         .normalize()
         .transformDirection(camera.matrixWorldInverse);
       const anchorX = ((ANCHORS[s.anchor] ?? 0.5) - 0.5) * viewWidth;
-      const anchorY = viewHeight / 2 + 0.2;
+      const lift = clamp(s.offsetY, -0.5, 0.5) * viewHeight;
+      const anchorY = viewHeight / 2 + 0.2 + lift;
       const cardTop =
         viewHeight / 2 -
-        viewHeight * mix(0.12, 0.42, clamp(s.strapLength, 0, 1));
+        viewHeight * mix(0.12, 0.42, clamp(s.strapLength, 0, 1)) +
+        lift;
       const hangTop = cardTop + (layout.hangY - layout.height / 2);
       sim.anchor.set(anchorX, anchorY, 0);
       configureSimulation(sim, layout, anchorY - hangTop);
@@ -1115,7 +1119,7 @@ const Lanyard = ({
         ring.position.set(0, layout.ringY, 0);
         applied.framingKey = "";
       }
-      const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${view.width}|${view.height}`;
+      const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${s.offsetY}|${view.width}|${view.height}`;
       if (framingKey !== applied.framingKey) {
         frameView();
         if (!placed) {

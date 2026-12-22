@@ -285,24 +285,24 @@
   }
 
   .hero__stage {
-    position: relative;
-    inset: auto;
-    order: -1;
-    flex: 1 1 0;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
     width: 100%;
-    height: auto;
+    height: 100%;
     min-height: 0;
-    margin-bottom: 8px;
+    margin-bottom: 0;
   }
 
   .hero__top {
     position: relative;
     inset: auto;
-    z-index: 2;
+    z-index: 3;
     display: block;
     flex: none;
+    margin-top: auto;
     padding: 0;
-    pointer-events: auto;
+    pointer-events: none;
   }
 
   .hero__heading {
