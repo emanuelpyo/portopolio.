@@ -66,7 +66,7 @@ func TestHomeRenders(t *testing.T) {
 	body := rec.Body.String()
 	requireCompleteDocument(t, body)
 	for _, marker := range []string{
-		"<title>Deryl Pyo — Web Developer &amp; IT Infrastructure</title>",
+		"<title>Deryl Pyo</title>",
 		`<meta name="description" content="Portfolio of Deryl Pyo`,
 		`<link rel="canonical" href="http://example.com/">`,
 		`<meta property="og:image" content="http://example.com/public/images/profile/About2.jpg">`,
@@ -91,7 +91,7 @@ func TestProjectsRendersCompleteDocument(t *testing.T) {
 	body := rec.Body.String()
 	requireCompleteDocument(t, body)
 	for _, marker := range []string{
-		"<title>Deryl Pyo</title>",
+		"<title>Project - Deryl Pyo</title>",
 		`<link rel="canonical" href="http://example.com/projects">`,
 		`class="projects-page"`,
 		"/public/css/main.css",
@@ -115,7 +115,7 @@ func TestJourneyRendersCompleteDocument(t *testing.T) {
 	body := rec.Body.String()
 	requireCompleteDocument(t, body)
 	for _, marker := range []string{
-		"<title>Journey — Deryl Pyo</title>",
+		"<title>Journey - Deryl Pyo</title>",
 		`<link rel="canonical" href="http://example.com/journey">`,
 		`class="journey-page"`,
 		"/public/css/main.css",
@@ -136,7 +136,7 @@ func TestHomeNotFound(t *testing.T) {
 	body := rec.Body.String()
 	requireCompleteDocument(t, body)
 	for _, marker := range []string{
-		"<title>Page not found — Deryl Pyo</title>",
+		"<title>Page not found - Deryl Pyo</title>",
 		`class="error-page"`,
 		`href="/">`,
 	} {
