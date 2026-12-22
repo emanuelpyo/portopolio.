@@ -1,72 +1,100 @@
 {{define "content"}}<div class="projects-page" data-projects>
-  <header class="projects-head">
-    <nav class="projects-nav" aria-label="Projects navigation">
-      <a class="projects-nav__back" href="/">&larr; Back to home</a>
-      <p class="projects-nav__crumb">Selected work <span aria-hidden="true">/</span> 2026</p>
-      <a class="projects-nav__link" href="/journey">Journey <span class="sr-only">(Chapter 01 Lawkey)</span></a>
-    </nav>
+  <nav class="projects-nav" aria-label="Projects navigation">
+    <a class="projects-nav__back" href="/">&larr; Back to home</a>
+    <p class="projects-nav__crumb">Selected work <span aria-hidden="true">/</span> 2026</p>
+    <a class="projects-nav__link" href="/journey">Journey</a>
+  </nav>
 
-    <div class="projects-intro">
-      <p class="projects-kicker">Index of work / Web &amp; software</p>
-      <h1 class="projects-title">Projects</h1>
-      <p class="projects-lead">Websites, small systems, and live experiments I have helped shape. Only work that can be shown publicly lives here.</p>
-    </div>
-  </header>
+  <h1 class="sr-only">Projects</h1>
 
-  <section class="projects-index" aria-labelledby="projects-index-title">
-    <div class="projects-index__head">
-      <h2 id="projects-index-title">Selected work</h2>
-      <p>01 project / updated 2026</p>
-    </div>
-
-    <article class="projects-entry" data-reveal>
-      <div class="projects-entry__meta">
-        <span>01</span>
-        <span>2026</span>
-        <span>Software venture</span>
+  <section class="projects-work" aria-label="Selected work">
+    <a class="project-row" href="/journey">
+      <div class="project-row__copy">
+        <h2 class="project-row__title">Lawkey</h2>
+        <p class="project-row__desc">A software development venture in Surakarta, building websites and small systems for local businesses. I handle the frontend and work directly with clients.</p>
+        <p class="project-row__meta">Frontend &amp; Web Developer &middot; 2026 &mdash; Present</p>
       </div>
-
-      <div class="projects-entry__body">
-        <h3><a href="/journey">Lawkey</a></h3>
-        <p>Software development venture in Surakarta, focused on websites, small business systems, and ongoing care. I work as Frontend &amp; Web Developer and face clients directly.</p>
-        <div class="projects-entry__actions">
-          <a class="projects-entry__cta" href="/journey">Read Chapter 01 <span aria-hidden="true">&#8594;</span></a>
-          <a class="projects-entry__link" href="https://www.lawkey.id/" target="_blank" rel="noopener noreferrer">lawkey.id <span class="sr-only">(opens in a new tab)</span> <span aria-hidden="true">&#8599;</span></a>
-        </div>
+      <div class="project-row__previews" aria-hidden="true">
+        <img class="project-row__preview" src="/public/images/journey/lawkey-home.webp" alt="" width="1400" height="735" decoding="async">
       </div>
-
-      <figure class="projects-entry__visual">
-        <div class="projects-entry__shot">
-          <img src="/public/images/journey/lawkey-home.webp" alt="The Lawkey homepage, showing its headline and phone-shaped website examples" width="1400" height="735" loading="lazy" decoding="async">
-        </div>
-        <figcaption>
-          <span>lawkey.id</span>
-          <span>Homepage / 2026</span>
-        </figcaption>
-      </figure>
-    </article>
+    </a>
   </section>
 
-  <section class="projects-live" aria-labelledby="projects-live-title" data-reveal>
-    <div class="projects-live__head">
-      <p class="projects-kicker">Live examples</p>
-      <h2 id="projects-live-title">Demo sites built under Lawkey.</h2>
-      <p>Public examples for different kinds of business. These are demo sites, not named client case studies.</p>
-    </div>
+  <section class="projects-work projects-work--demos" aria-labelledby="projects-demos-title">
+    <header class="projects-work__head">
+      <h2 id="projects-demos-title">Live examples</h2>
+      <p>Demo sites built under Lawkey</p>
+    </header>
 
-    <ul class="projects-live__list">
-      <li><a href="https://www.lawkey.id/website/contoh/warung-makan/" target="_blank" rel="noopener noreferrer"><span>01</span>Warung makan<em aria-hidden="true">&#8599;</em></a></li>
-      <li><a href="https://www.lawkey.id/website/contoh/klinik-gigi/" target="_blank" rel="noopener noreferrer"><span>02</span>Klinik gigi<em aria-hidden="true">&#8599;</em></a></li>
-      <li><a href="https://www.lawkey.id/website/contoh/bengkel/" target="_blank" rel="noopener noreferrer"><span>03</span>Bengkel<em aria-hidden="true">&#8599;</em></a></li>
-      <li><a href="https://www.lawkey.id/website/contoh/toko-online/" target="_blank" rel="noopener noreferrer"><span>04</span>Toko online<em aria-hidden="true">&#8599;</em></a></li>
-      <li><a href="https://www.lawkey.id/website/contoh/kantor-hukum/" target="_blank" rel="noopener noreferrer"><span>05</span>Kantor hukum<em aria-hidden="true">&#8599;</em></a></li>
-      <li><a href="https://www.lawkey.id/website/contoh/portofolio/" target="_blank" rel="noopener noreferrer"><span>06</span>Portofolio<em aria-hidden="true">&#8599;</em></a></li>
-    </ul>
+    <a class="project-row project-row--demo" href="https://www.lawkey.id/website/contoh/warung-makan/" target="_blank" rel="noopener noreferrer">
+      <div class="project-row__copy">
+        <h3 class="project-row__title">Warung makan</h3>
+        <p class="project-row__desc">Warung Sekar Gadung &mdash; a family food stall page with a daily menu, opening hours, and WhatsApp ordering.</p>
+        <p class="project-row__meta">Demo site &middot; 2026 <span class="sr-only">(opens in a new tab)</span></p>
+      </div>
+      <div class="project-row__previews" aria-hidden="true">
+        <img class="project-row__preview" src="/public/images/projects/warung-makan.webp" alt="" width="800" height="464" loading="lazy" decoding="async">
+      </div>
+    </a>
+
+    <a class="project-row project-row--demo" href="https://www.lawkey.id/website/contoh/klinik-gigi/" target="_blank" rel="noopener noreferrer">
+      <div class="project-row__copy">
+        <h3 class="project-row__title">Klinik gigi</h3>
+        <p class="project-row__desc">Klinik Gigi Lintang Asri &mdash; a treatment picker and day-based appointment request with waiting-time notes.</p>
+        <p class="project-row__meta">Demo site &middot; 2026 <span class="sr-only">(opens in a new tab)</span></p>
+      </div>
+      <div class="project-row__previews" aria-hidden="true">
+        <img class="project-row__preview" src="/public/images/projects/klinik-gigi.webp" alt="" width="800" height="464" loading="lazy" decoding="async">
+      </div>
+    </a>
+
+    <a class="project-row project-row--demo" href="https://www.lawkey.id/website/contoh/bengkel/" target="_blank" rel="noopener noreferrer">
+      <div class="project-row__copy">
+        <h3 class="project-row__title">Bengkel</h3>
+        <p class="project-row__desc">Roda Laksana &mdash; a motorcycle service page with transparent pricing, queue status, and a booking form.</p>
+        <p class="project-row__meta">Demo site &middot; 2026 <span class="sr-only">(opens in a new tab)</span></p>
+      </div>
+      <div class="project-row__previews" aria-hidden="true">
+        <img class="project-row__preview" src="/public/images/projects/bengkel.webp" alt="" width="800" height="464" loading="lazy" decoding="async">
+      </div>
+    </a>
+
+    <a class="project-row project-row--demo" href="https://www.lawkey.id/website/contoh/toko-online/" target="_blank" rel="noopener noreferrer">
+      <div class="project-row__copy">
+        <h3 class="project-row__title">Toko online</h3>
+        <p class="project-row__desc">Benang Kianti &mdash; a small yarn shop with a product catalog, ratings, and WhatsApp checkout.</p>
+        <p class="project-row__meta">Demo site &middot; 2026 <span class="sr-only">(opens in a new tab)</span></p>
+      </div>
+      <div class="project-row__previews" aria-hidden="true">
+        <img class="project-row__preview" src="/public/images/projects/toko-online.webp" alt="" width="800" height="464" loading="lazy" decoding="async">
+      </div>
+    </a>
+
+    <a class="project-row project-row--demo" href="https://www.lawkey.id/website/contoh/kantor-hukum/" target="_blank" rel="noopener noreferrer">
+      <div class="project-row__copy">
+        <h3 class="project-row__title">Kantor hukum</h3>
+        <p class="project-row__desc">Wibisana &amp; Rekan &mdash; an advocate profile with services, fee notes, and a consultation form.</p>
+        <p class="project-row__meta">Demo site &middot; 2026 <span class="sr-only">(opens in a new tab)</span></p>
+      </div>
+      <div class="project-row__previews" aria-hidden="true">
+        <img class="project-row__preview" src="/public/images/projects/kantor-hukum.webp" alt="" width="800" height="464" loading="lazy" decoding="async">
+      </div>
+    </a>
+
+    <a class="project-row project-row--demo" href="https://www.lawkey.id/website/contoh/portofolio/" target="_blank" rel="noopener noreferrer">
+      <div class="project-row__copy">
+        <h3 class="project-row__title">Portofolio</h3>
+        <p class="project-row__desc">Kirana Adhiswari &mdash; a photographer portfolio with selected work and contact details.</p>
+        <p class="project-row__meta">Demo site &middot; 2026 <span class="sr-only">(opens in a new tab)</span></p>
+      </div>
+      <div class="project-row__previews" aria-hidden="true">
+        <img class="project-row__preview" src="/public/images/projects/portofolio.webp" alt="" width="800" height="464" loading="lazy" decoding="async">
+      </div>
+    </a>
   </section>
 
-  <aside class="projects-next" data-reveal aria-label="More work">
-    <p class="projects-next__label">More work is on the way</p>
-    <p class="projects-next__title">New entries will be added when they can be shown publicly.</p>
+  <p class="projects-foot">
+    <span>More work is on the way</span>
     <a href="/journey">Follow the journey <span aria-hidden="true">&#8594;</span></a>
-  </aside>
+  </p>
 </div>{{end}}
